@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECHO AI — Your thoughts, amplified.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo-mark">e<span></span></div><div class="brand">ECHO<span> AI</span></div>
+    <p class="tagline">Your thoughts. Amplified.</p>
+    <div class="auth-tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+    <form id="authForm"><label>Username</label><input id="username" minlength="3" placeholder="Choose a username" required autocomplete="username">
+    <label>Password</label><input id="password" type="password" minlength="8" placeholder="At least 8 characters" required autocomplete="current-password">
+    <button class="primary full" id="authSubmit">Continue <span>→</span></button></form>
+    <p id="authError" class="error"></p><div class="auth-foot">A private workspace for your ideas.</div>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="logo-mark small">e<span></span></div><div class="brand">ECHO<span> AI</span></div><button id="collapseBtn" class="icon-btn mobile-only">×</button></div>
+    <button id="newChat" class="new-chat"><b>＋</b> New chat</button>
+    <div class="side-label">WORKSPACE</div>
+    <div id="chatList" class="chat-list"></div>
+    <div class="side-bottom">
+      <button id="docsBtn" class="side-action">▧ <span>Knowledge files</span></button>
+      <div class="user-row"><div class="avatar" id="avatar">E</div><div class="user-meta"><b id="userName">User</b><small>Personal workspace</small></div><button id="logout" class="icon-btn" title="Sign out">↗</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuBtn" class="icon-btn mobile-only">☰</button><div><span class="online-dot"></span><span id="topTitle">New conversation</span></div><div class="top-right"><span class="model-pill">● ECHO assistant</span></div></header>
+    <section id="welcome" class="welcome">
+      <div class="welcome-orb"><div class="orb-core">e</div></div>
+      <div class="eyebrow">A LITTLE MORE INTELLIGENCE, EVERY DAY</div>
+      <h1>Where should we<br><em>begin?</em></h1><p>Think out loud. Ask anything. Let's make something meaningful.</p>
+      <div class="suggestions">
+        <button data-prompt="Explain machine learning with a simple real-world example."><span>✳</span><b>Learn something</b><small>Break down a complex topic</small></button>
+        <button data-prompt="Help me analyse a dataset. Give me a practical step-by-step workflow."><span>▥</span><b>Analyse data</b><small>Find patterns and insights</small></button>
+        <button data-prompt="Help me build a Python project from scratch."><span>⌘</span><b>Build a project</b><small>Turn an idea into code</small></button>
+      </div>
+    </section>
+    <section id="messages" class="messages hidden"></section>
+    <div class="composer-area">
+      <div class="mode-row"><label for="mode">ASSISTANT MODE</label><select id="mode"><option value="assistant">General assistant</option><option value="coding">Coding partner</option><option value="data">Data analyst</option><option value="study">Study tutor</option><option value="career">Career mentor</option></select><button id="uploadTrigger" class="attach-btn">＋ Add knowledge file</button></div>
+      <form id="chatForm" class="composer"><textarea id="prompt" rows="1" placeholder="Message ECHO..." required></textarea><button id="sendBtn" type="submit" aria-label="Send">↑</button></form>
+      <div class="disclaimer">ECHO can make mistakes. Verify important information.</div>
+    </div>
+  </main>
+</div>
+<div id="docsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><b>Knowledge files</b><p>Upload documents ECHO can use as context.</p></div><button id="closeDocs" class="icon-btn">×</button></div>
+<label class="dropzone" for="fileInput"><span>＋</span><b>Choose a file</b><small>PDF, TXT, MD, CSV, PY or JSON · max 12 MB</small></label><input id="fileInput" type="file" accept=".pdf,.txt,.md,.csv,.py,.json" hidden><p id="uploadStatus" class="muted"></p><div id="docList" class="doc-list"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
