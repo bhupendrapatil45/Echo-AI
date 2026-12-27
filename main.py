@@ -18,7 +18,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship,
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 load_dotenv()
-BASE = Path(__file__).resolve().parents[2]
+BASE = Path(__file__).resolve().parent
 SECRET = os.getenv("SECRET_KEY", "local-dev-change-this-secret-before-deploy")
 ALGORITHM = "HS256"
 TOKEN_HOURS = int(os.getenv("TOKEN_HOURS", "72"))
@@ -218,11 +218,11 @@ def send_message(chat_id: int, data: ChatIn, user: User = Depends(current_user),
     return {"reply": answer, "chat_title": chat.title}
 
 # Serve the built React app from the same service in production.
-dist = BASE / "frontend" / "dist"
+dist = BASE / "dist"
 if dist.exists():
     app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
     @app.get("/{full_path:path}")
     def frontend(full_path: str):
-        candidate = dist / full_path
-        if full_path and candidate.is_file(): return FileResponse(candidate)
+        candidate = (dist / full_path).resolve()
+        if candidate.is_relative_to(dist) and candidate.is_file(): return FileResponse(candidate)
         return FileResponse(dist / "index.html")
