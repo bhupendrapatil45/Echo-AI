@@ -1,7 +1,5 @@
 # ✨ ECHO AI
 
-### Your Personal AI Assistant
-
 ECHO AI is a modern, intelligent AI chatbot powered by Groq LLMs. Built with React, FastAPI, and Python, it provides a clean conversational experience with secure authentication, chat history, and document understanding.
 
 Designed with a minimal and elegant dark interface, ECHO AI aims to make AI conversations simple, fast, and accessible.
@@ -255,15 +253,6 @@ Contributions, suggestions, and improvements are welcome.
 4. Submit a Pull Request.
 
 ---
-
-## 📄 License
-
-This project is currently available for personal and educational development.
-
-A formal open-source license can be added when the project is ready for public distribution.
-
----
-
 ## 💜 Acknowledgements
 
 - [Groq](https://groq.com/) – AI inference
